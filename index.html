@@ -1,66 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>chatbot ai</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="img/chatbot.png" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wira AI — Personal Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Ikon modern menggunakan Remix Icon -->
+  <link href="https://jsdelivr.net" rel="stylesheet" />
 </head>
 <body>
+  <div class="app-container">
+    <!-- Sidebar (Menu Saran Cepat mirip ChatGPT) -->
+    <section class="sidebar">
+      <div class="sidebar-header">
+        <button id="newChatBtn" class="new-chat-btn">
+          <i class="ri-add-line"></i> New Chat
+        </button>
+        <button class="close" title="Tutup Sidebar">
+          <i class="ri-sidebar-fold-line"></i>
+        </button>
+      </div>
 
-    <section>
-        <div class="close">&#10005;</div>
-        <h2>suggestion</h2>
-        <div class="suggestion">
-            
-           <h3>about this chatbot ai</h3>
-           <div class="part">
-                <button id="suggestion1">who are you?</button>
-                <button id="suggestion2">how do you work?</button>
-                <button id="suggestion3">are you really intelligent?</button>
-           </div>
+      <div class="sidebar-section-title">Pertanyaan Cepat</div>
+      <div class="suggestions-list">
+        <button id="suggestion1" class="suggestion-item">Who are you?</button>
+        <button id="suggestion2" class="suggestion-item">How were you built?</button>
+        <button id="suggestion3" class="suggestion-item">Are you a real AI?</button>
+        <button id="suggestion4" class="suggestion-item">Who is your creator?</button>
+        <button id="suggestion5" class="suggestion-item">Where is Wira from?</button>
+        <button id="suggestion6" class="suggestion-item">Tell me about Wira's background</button>
+        <button id="suggestion7" class="suggestion-item">What are Wira's tech skills?</button>
+        <button id="suggestion8" class="suggestion-item">What projects has he built?</button>
+        <button id="suggestion9" class="suggestion-item">How can I contact Wira?</button>
+        <button id="suggestion10" class="suggestion-item">What is Wira learning now?</button>
+      </div>
 
-           <h3>about creator</h3>
-           <div class="part1">
-            <button id="suggestion4">who is your creator?</button>
-            <button id="suggestion5">where is he from?</button>
-            <button id="suggestion6">what is his background?</button>
-            <button id="suggestion7">what are his skills?</button>
-            <button id="suggestion8">what projects has he built?</button>
-            <button id="suggestion9">how to contact him?</button>
-            <button id="suggestion10">what is he currently learning?</button>
-           </div>
+      <div class="sidebar-footer">
+        <button id="resetKeyBtn" class="reset-key-btn">
+          <i class="ri-key-2-line"></i> Reset API Key
+        </button>
+        <div class="creator-badge">
+          Built by <strong>Wira Kusuma Phandawa</strong>
         </div>
-
+      </div>
     </section>
 
-    <main>
-        <header>
-            <div class="burger">&#9776;</div>
-            <img src="img/wira.jpg" alt="">
-            <p>chatbot wira</p>
-        </header>
-
-        <div class="convers">
-            <div class="bot">
-                <p>Halo! 👋 Aku asisten virtual buatan Wira. Untuk mulai mengobrol secara bebas denganku, silakan tempelkan Gemini API Key milikmu terlebih dahulu di kolom chat ini.</br>
-		Cara mendapatkan API Key gratis:</br>
-		1. Kunjungi Google AI Studio (google.com) dan login dengan akun Google-mu.</br>
-		2. Klik tombol Create API key, pilih proyek, lalu salin kuncinya.</br>
-		3. Tempelkan (paste) kunci tersebut di sini dan kirim!</br></br>
-		(Kuncimu hanya disimpan di browser ini agar tetap aman. Kalau ingin langsung mencoba tanpa API Key, klik ikon menu di pojok kiri atas ya!)
-		</p>
-            </div>
+    <!-- Area Chat Utama -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="burger" title="Buka Menu">
+            <i class="ri-sidebar-unfold-line"></i>
+          </button>
+          <span class="model-title">Wira AI <span class="model-tag">Gemini 3.5 Flash-Lite</span></span>
         </div>
-
-        <div class="typing">
-            <input type="text" id="userInput" placeholder="enter message here" autocomplete="off" ></input>
-            <button id="send">send</button>
+        <div class="header-right">
+          <span id="keyStatus" class="key-status offline" title="Status API Key">No Key</span>
         </div>
+      </header>
+
+      <!-- Container Percakapan -->
+      <div class="convers" id="chatBox"></div>
+
+      <!-- Area Input Bawah -->
+      <div class="input-wrapper">
+        <div class="input-box">
+          <input
+            type="text"
+            id="userInput"
+            placeholder="Kirim pesan atau tempel Gemini API Key di sini..."
+            autocomplete="off"
+          />
+          <button id="send" title="Kirim Pesan">
+            <i class="ri-arrow-up-line"></i>
+          </button>
+        </div>
+        <p class="footer-note">
+          BYOK Mode: API Key disimpan lokal di browser-mu. Ketik <code>reset key</code> untuk menghapus kunci.
+        </p>
+      </div>
     </main>
+  </div>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

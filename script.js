@@ -1,8 +1,9 @@
-let human = document.querySelector(".human");
-let bot = document.querySelector(".bot");
 let send = document.querySelector("#send");
 let userInput = document.querySelector("#userInput");
 let convers = document.querySelector(".convers");
+let keyStatus = document.querySelector("#keyStatus");
+let newChatBtn = document.querySelector("#newChatBtn");
+let resetKeyBtn = document.querySelector("#resetKeyBtn");
 
 // 1. KONFIGURASI API GEMINI (BYOK)
 let API_KEY = localStorage.getItem("gemini_api_key") || "";
@@ -12,7 +13,7 @@ const DOMAIN = "https://generativelanguage" + ".googleapis.com";
 // 2. FUNGSI HITUNG UMUR OTOMATIS (Tanggal Lahir: 25 Desember 2008)
 function getWiraAge() {
   const today = new Date();
-  const birthDate = new Date(2008, 11, 25); // Bulan di JS dimulai dari 0 (11 = Desember)
+  const birthDate = new Date(2008, 11, 25); // 11 = Desember
   let age = today.getFullYear() - birthDate.getFullYear();
   const monthDiff = today.getMonth() - birthDate.getMonth();
 
@@ -64,12 +65,34 @@ function addToHistory(role, text) {
   }
 }
 
-// Fungsi menampilkan pesan user ke layar (dengan opsi menyamarkan API Key)
+// Perbarui indikator status API Key di header
+function updateKeyStatus() {
+  if (API_KEY) {
+    keyStatus.textContent = "API Key Active";
+    keyStatus.className = "key-status online";
+  } else {
+    keyStatus.textContent = "No API Key";
+    keyStatus.className = "key-status offline";
+  }
+}
+
+// Format Markdown sederhana (**bold** dan `code`) agar rapi mirip ChatGPT
+function formatText(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\n/g, "<br>");
+}
+
+// Fungsi menampilkan pesan user ke layar
 function sending(text, isSecret = false) {
   let element = document.createElement("div");
   element.className = "human";
   const displayText = isSecret ? `${text.slice(0, 6)}••••••••••••••••` : text;
-  element.innerHTML = `<p>${displayText}</p>`;
+  element.innerHTML = `<p>${formatText(displayText)}</p>`;
   userInput.value = "";
   userInput.focus();
   convers.appendChild(element);
@@ -80,9 +103,26 @@ function sending(text, isSecret = false) {
 function botReply(text) {
   let element = document.createElement("div");
   element.className = "bot";
-  element.innerHTML = `<p>${text.replace(/\n/g, "<br>")}</p>`;
+  element.innerHTML = `<p>${formatText(text)}</p>`;
   convers.appendChild(element);
   convers.scrollTop = convers.scrollHeight;
+}
+
+// Pesan pembuka saat halaman dimuat
+function showWelcomeMessage() {
+  convers.innerHTML = "";
+  if (!API_KEY) {
+    botReply(
+      "Halo! 👋 Aku asisten virtual buatan Wira. Untuk mulai mengobrol secara bebas denganku, silakan tempelkan **Gemini API Key** milikmu terlebih dahulu di kolom chat ini.\n\n" +
+      "**Cara mendapatkan API Key gratis:**\n" +
+      "1. Kunjungi **Google AI Studio** (`google.com`) dan login dengan akun Google-mu.\n" +
+      "2. Klik tombol **Create API key**, pilih proyek, lalu salin kuncinya.\n" +
+      "3. Tempelkan (*paste*) kunci tersebut di sini dan kirim!\n\n" +
+      "*(Kuncimu hanya disimpan di browser ini agar tetap aman. Kalau ingin langsung mencoba tanpa API Key, klik pertanyaan di sidebar ya!)*"
+    );
+  } else {
+    botReply("Halo lagi! 👋 **Gemini API Key** kamu sudah aktif. Ada yang bisa aku bantu hari ini? Tanyakan apa saja atau pilih topik di sidebar!");
+  }
 }
 
 // Fungsi utama untuk mengirim pesan ke Gemini API
@@ -91,7 +131,7 @@ async function askGemini(userMessage) {
 
   let typingElement = document.createElement("div");
   typingElement.className = "bot typing";
-  typingElement.innerHTML = `<p>Typing...</p>`;
+  typingElement.innerHTML = `<p>Sedang mengetik...</p>`;
   convers.appendChild(typingElement);
   convers.scrollTop = convers.scrollHeight;
 
@@ -123,7 +163,8 @@ async function askGemini(userMessage) {
       if (data.error.message.toLowerCase().includes("api key")) {
         localStorage.removeItem("gemini_api_key");
         API_KEY = "";
-        botReply(`API Key tidak valid atau sudah kadaluarsa. Silakan kirim **API Key Gemini** yang baru ke chat ini.`);
+        updateKeyStatus();
+        botReply("API Key tidak valid atau sudah kadaluarsa. Silakan kirim **Gemini API Key** yang baru ke chat ini.");
       } else {
         botReply(`Ups, ada error dari API: ${data.error.message}`);
       }
@@ -139,7 +180,7 @@ async function askGemini(userMessage) {
 
 // Event listener tombol send & Enter
 send.addEventListener("click", process);
-document.addEventListener("keydown", function (event) {
+userInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     process();
   }
@@ -151,23 +192,14 @@ function process() {
   const msg = rawText.trim();
 
   if (msg === "") {
-    const emptyResponses = [
-      "Your message is empty! Check the suggestions on the top left for ideas.",
-      "Oops, you didn’t type anything! Open the suggestion box if you're not sure what to ask.",
-      "Pesanmu masih kosong nih! Coba ketik sesuatu atau pilih menu di pojok kiri atas."
-    ];
-    botReply(emptyResponses[Math.floor(Math.random() * emptyResponses.length)]);
     userInput.focus();
     return;
   }
 
-  // Perintah untuk menghapus/mengganti API Key
+  // Perintah reset key
   if (msg.toLowerCase() === "reset key") {
     sending(rawText);
-    localStorage.removeItem("gemini_api_key");
-    API_KEY = "";
-    chatHistory = [];
-    botReply("API Key berhasil dihapus dari browser ini! Silakan kirim API Key baru jika ingin melanjutkan obrolan.");
+    resetApiKey();
     return;
   }
 
@@ -176,14 +208,15 @@ function process() {
     sending(rawText, true);
     API_KEY = msg;
     localStorage.setItem("gemini_api_key", API_KEY);
-    botReply("API Key berhasil disimpan di browsermu! 🔒 Sekarang kamu sudah bisa mulai mengobrol denganku. (Ketik 'reset key' kapan saja untuk menghapusnya)");
+    updateKeyStatus();
+    botReply("API Key berhasil disimpan di browsermu! 🔒 Sekarang kamu sudah bisa mulai mengobrol denganku.");
     return;
   }
 
   // Jika API Key belum diisi
   if (!API_KEY) {
     sending(rawText);
-    botReply("Halo! Untuk menjaga keamanan di GitHub Pages, silakan tempelkan **Gemini API Key** milikmu terlebih dahulu di kolom chat ini agar aku bisa aktif.\n\nDapatkan gratis di: https://google.com");
+    botReply("Untuk mulai mengobrol bebas, tempelkan **Gemini API Key** milikmu dulu di kolom chat ini ya! (Dapatkan gratis di `google.com`)");
     return;
   }
 
@@ -191,7 +224,25 @@ function process() {
   askGemini(msg);
 }
 
-// Buka dan tutup menu suggestion
+// Fungsi Reset Key
+function resetApiKey() {
+  localStorage.removeItem("gemini_api_key");
+  API_KEY = "";
+  chatHistory = [];
+  updateKeyStatus();
+  botReply("API Key berhasil dihapus dari browser ini! Silakan kirim API Key baru jika ingin melanjutkan obrolan.");
+}
+
+resetKeyBtn.addEventListener("click", resetApiKey);
+
+// Tombol New Chat
+newChatBtn.addEventListener("click", function () {
+  chatHistory = [];
+  showWelcomeMessage();
+  section.classList.remove("active");
+});
+
+// Buka dan tutup sidebar pada tampilan mobile
 let burger = document.querySelector(".burger");
 let close = document.querySelector(".close");
 let section = document.querySelector("section");
@@ -213,10 +264,9 @@ for (let i = 1; i <= 10; i++) {
     });
 }
 
-// Suggestion tetap memakai jawaban instan (umur juga otomatis ter-update di poin 4!)
 function handleSuggestion(textsuggest, index) {
   sending(textsuggest);
-  document.querySelector("section").classList.remove("active");
+  section.classList.remove("active");
 
   setTimeout(() => {
     let responses = {
@@ -237,5 +287,9 @@ function handleSuggestion(textsuggest, index) {
 
     addToHistory("user", textsuggest);
     addToHistory("model", replyText);
-  }, 400);
+  }, 350);
 }
+
+// Inisialisasi awal saat halaman dibuka
+updateKeyStatus();
+showWelcomeMessage();
