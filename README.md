@@ -2,7 +2,7 @@
 
 Asisten virtual berbasis web yang interaktif, ringan, dan responsif. Dibangun menggunakan **HTML, CSS, dan Vanilla JavaScript** serta terintegrasi dengan **Google Gemini API** (`gemini-3.5-flash-lite`) untuk menjawab berbagai pertanyaan secara cerdas dan natural.
 
-🔗 **Live Demo:** [wira-kusuma.github.io/chat-bot/](wira-kusuma.github.io/chat-bot/)
+🔗 **Live Demo:** [https://wira-kusuma.github.io/chat-bot/](https://wira-kusuma.github.io/chat-bot/)
 
 ---
 
