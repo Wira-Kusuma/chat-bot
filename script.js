@@ -4,11 +4,10 @@ let send = document.querySelector("#send");
 let userInput = document.querySelector("#userInput");
 let convers = document.querySelector(".convers");
 
-// 1. KONFIGURASI API GEMINI
-const API_KEY = "AQ.Ab8RN6IuySyguUv25TPahBjghX2jkhV7PUMg-jzK9KNnd7jNZQ";
+// 1. KONFIGURASI API GEMINI (BYOK - Mengambil dari penyimpanan browser pengunjung)
+let API_KEY = localStorage.getItem("gemini_api_key") || "";
 const MODEL = "gemini-3.5-flash-lite";
 const DOMAIN = "https://generativelanguage" + ".googleapis.com";
-const API_URL = `${DOMAIN}/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
 
 // 2. KEPRIBADIAN & PENGETAHUAN BOT (SYSTEM INSTRUCTION)
 const SYSTEM_PROMPT = `
@@ -28,31 +27,29 @@ Aturan menjawab:
 
 // 3. MEMORI PERCAKAPAN & PEMBATAS RIWAYAT
 let chatHistory = [];
-const MAX_HISTORY = 10; // Maksimal 10 pesan terakhir (5 pasang tanya-jawab)
+const MAX_HISTORY = 10;
 
-// Helper untuk menambah riwayat sekaligus membatasi panjangnya
 function addToHistory(role, text) {
   chatHistory.push({
     role: role,
     parts: [{ text: text }]
   });
 
-  // Potong jika melebihi batas maksimal
   if (chatHistory.length > MAX_HISTORY) {
     chatHistory = chatHistory.slice(-MAX_HISTORY);
   }
 
-  // Pastikan urutan pertama di array selalu dari "user" (aturan API Gemini)
   while (chatHistory.length > 0 && chatHistory[0].role !== "user") {
     chatHistory.shift();
   }
 }
 
-// Fungsi menampilkan pesan user ke layar
-function sending(text) {
+// Fungsi menampilkan pesan user ke layar (dengan opsi menyamarkan API Key)
+function sending(text, isSecret = false) {
   let element = document.createElement("div");
   element.className = "human";
-  element.innerHTML = `<p>${text}</p>`;
+  const displayText = isSecret ? `${text.slice(0, 6)}••••••••••••••••` : text;
+  element.innerHTML = `<p>${displayText}</p>`;
   userInput.value = "";
   userInput.focus();
   convers.appendChild(element);
@@ -70,15 +67,15 @@ function botReply(text) {
 
 // Fungsi utama untuk mengirim pesan ke Gemini API
 async function askGemini(userMessage) {
-  // Simpan pesan user ke riwayat (otomatis terpotong jika > 10)
   addToHistory("user", userMessage);
 
-  // Tampilkan indikator "Typing..."
   let typingElement = document.createElement("div");
   typingElement.className = "bot typing";
   typingElement.innerHTML = `<p>Typing...</p>`;
   convers.appendChild(typingElement);
   convers.scrollTop = convers.scrollHeight;
+
+  const API_URL = `${DOMAIN}/v1beta/models/${MODEL}:generateContent?key=${API_KEY}`;
 
   try {
     const response = await fetch(API_URL, {
@@ -99,14 +96,18 @@ async function askGemini(userMessage) {
 
     if (data.candidates && data.candidates[0]?.content) {
       const aiText = data.candidates[0].content.parts[0].text;
-      
-      // Simpan balasan AI ke riwayat
       addToHistory("model", aiText);
-
       botReply(aiText);
     } else if (data.error) {
       console.error("API Error:", data.error);
-      botReply(`Ups, ada error dari API: ${data.error.message}`);
+      // Jika key salah/tidak valid, hapus dari penyimpanan agar user bisa input ulang
+      if (data.error.message.toLowerCase().includes("api key")) {
+        localStorage.removeItem("gemini_api_key");
+        API_KEY = "";
+        botReply(`API Key tidak valid atau sudah kadaluarsa. Silakan kirim **API Key Gemini** yang baru ke chat ini.`);
+      } else {
+        botReply(`Ups, ada error dari API: ${data.error.message}`);
+      }
     } else {
       botReply("Hmm, otak AI-ku sedang blank sebentar. Coba tanya lagi ya! 🤖");
     }
@@ -141,6 +142,32 @@ function process() {
     return;
   }
 
+  // Perintah untuk menghapus/mengganti API Key
+  if (msg.toLowerCase() === "reset key") {
+    sending(rawText);
+    localStorage.removeItem("gemini_api_key");
+    API_KEY = "";
+    chatHistory = [];
+    botReply("API Key berhasil dihapus dari browser ini! Silakan kirim API Key baru jika ingin melanjutkan obrolan.");
+    return;
+  }
+
+  // Deteksi jika user mengirimkan API Key (berawalan AQ. atau AIza)
+  if ((msg.startsWith("AQ.") || msg.startsWith("AIza")) && msg.length > 25) {
+    sending(rawText, true); // Samarkan tampilan key di bubble chat
+    API_KEY = msg;
+    localStorage.setItem("gemini_api_key", API_KEY);
+    botReply("API Key berhasil disimpan di browsermu! 🔒 Sekarang kamu sudah bisa mulai mengobrol denganku. (Ketik 'reset key' kapan saja untuk menghapusnya)");
+    return;
+  }
+
+  // Jika API Key belum diisi, minta user mengirimkannya terlebih dahulu
+  if (!API_KEY) {
+    sending(rawText);
+    botReply("Halo! Untuk menjaga keamanan di GitHub Pages, silakan tempelkan **Gemini API Key** milikmu terlebih dahulu di kolom chat ini agar aku bisa aktif.\n\nDapatkan gratis di: https://google.com");
+    return;
+  }
+
   sending(rawText);
   askGemini(msg);
 }
@@ -167,7 +194,7 @@ for (let i = 1; i <= 10; i++) {
     });
 }
 
-// Suggestion tetap memakai jawaban instan, lalu disimpan ke memori AI
+// Suggestion tetap bisa jalan meski belum memasukkan API Key!
 function handleSuggestion(textsuggest, index) {
   sending(textsuggest);
   document.querySelector("section").classList.remove("active");
@@ -175,8 +202,8 @@ function handleSuggestion(textsuggest, index) {
   setTimeout(() => {
     let responses = {
       1: "Hey there! I'm your friendly chatbot 😄 here to answer everything about my awesome creator!",
-      2: "I was built with love using HTML, CSS, and JavaScript — and now powered by Gemini AI!",
-      3: "Yup, I was made to reply smartly — and now I can answer almost anything you ask!",
+      2: "I was built with love using HTML, CSS, and JavaScript — and powered by Gemini AI!",
+      3: "Yup, I was made to reply smartly — insert your Gemini API Key in chat to unlock full AI mode!",
       4: "My creator? That would be Wira Kusuma Phandawa — a passionate frontend developer!",
       5: "He’s proudly from Indonesia! 🇮🇩",
       6: "He comes from humble beginnings, but that’s what fuels his drive to grow! 💪",
@@ -189,7 +216,6 @@ function handleSuggestion(textsuggest, index) {
     const replyText = responses[index] || "I'm not sure how to respond to that yet.";
     botReply(replyText);
 
-    // Masukkan interaksi suggestion ke memori AI dengan pembatas otomatis
     addToHistory("user", textsuggest);
     addToHistory("model", replyText);
   }, 400);
