@@ -1,23 +1,23 @@
 # 🤖 Personal AI Chatbot — Wira Kusuma Phandawa
 
-Asisten virtual berbasis web yang interaktif, ringan, dan responsif. Dibangun menggunakan **HTML, CSS, dan Vanilla JavaScript** serta terintegrasi dengan **Google Gemini API** (`gemini-3.5-flash-lite`) menggunakan arsitektur **BYOK (*Bring Your Own Key*)** agar aman di-hosting secara statis di **GitHub Pages**.
+An interactive, lightweight, and responsive web-based virtual assistant. Built with **HTML, CSS, and Vanilla JavaScript**, and powered by the **Google Gemini API** (`gemini-3.5-flash-lite`) using a **BYOK (*Bring Your Own Key*)** architecture so it can be safely hosted statically on **GitHub Pages**.
 
 🔗 **Live Demo:** [wira-kusuma.github.io/chat-bot](https://github.io)
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Key Features
 
-* **Integrasi AI Sungguhan (Google Gemini):** Mampu menjawab pertanyaan umum, membantu *coding*, matematika, hingga berdiskusi santai secara *real-time*.
-* **Arsitektur Aman BYOK (*Bring Your Own Key*):** Tidak ada API Key yang disimpan di dalam kode sumber repositori. Pengunjung cukup menempelkan API Key Gemini mereka sendiri langsung di kolom chat.
-* **Penyimpanan Lokal & Sensor Otomatis:** API Key pengunjung disimpan secara lokal di browser (`localStorage`), disamarkan secara visual di dalam gelembung chat (`AQ.Ab8••••••`), dan dapat dihapus kapan saja dengan mengetik `reset key`.
-* **Persona & Konteks Khusus:** Dilengkapi *System Instruction* agar asisten mengenal profil, keahlian, dan latar belakang pembuatnya.
-* **Memori Percakapan (*Context-Aware*):** Menyimpan riwayat obrolan terakhir dengan pembatas otomatis (`MAX_HISTORY = 10`) agar percakapan tetap nyambung dan hemat kuota token.
-* **10 Pertanyaan Cepat (*Quick Suggestions*):** Menu saran interaktif yang tetap dapat digunakan secara instan bahkan sebelum memasukkan API Key.
+* **Real AI Integration (Google Gemini):** Capable of answering general questions, assisting with coding, solving math problems, and having casual real-time conversations.
+* **Secure BYOK (*Bring Your Own Key*) Architecture:** No API keys are stored inside the repository's source code. Visitors simply paste their own Gemini API key directly into the chat input.
+* **Local Storage & Auto-Masking:** Visitor API keys are stored locally in their browser (`localStorage`), visually masked inside the chat bubble (`AQ.Ab8••••••`), and can be cleared anytime by typing `reset key`.
+* **Custom Persona & Context:** Configured with a *System Instruction* so the assistant knows its creator's background, skills, and projects.
+* **Context-Aware Conversation Memory:** Retains the last 10 messages using an automatic history limiter (`MAX_HISTORY = 10`) to keep conversations coherent while saving token usage.
+* **10 Quick Suggestions:** An interactive suggestion menu that works instantly even before entering an API key.
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
 * **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
 * **AI Engine:** Google Gemini API (`gemini-3.5-flash-lite`)
@@ -26,34 +26,34 @@ Asisten virtual berbasis web yang interaktif, ringan, dan responsif. Dibangun me
 
 ---
 
-## 🔑 Cara Mendapatkan Gemini API Key (Gratis)
+## 🔑 How to Get a Free Gemini API Key
 
-Sebelum menggunakan mode AI penuh, kamu memerlukan API Key dari Google AI Studio (gratis tanpa kartu kredit):
+Before using the full AI mode, you will need a free API key from Google AI Studio (no credit card required):
 
-1. Buka halaman **[Google AI Studio API Keys](https://google.com)** dan masuk (*sign in*) menggunakan akun Google-mu.
-2. Klik tombol **Create API key** di pojok kanan atas.
-3. Pilih proyek yang tersedia (atau buat proyek baru jika diminta), lalu klik **Create API key in existing project**.
-4. Klik tombol **Copy** untuk menyalin kunci yang muncul (biasanya diawali dengan `AQ.` atau `AIza`).
+1. Go to **[Google AI Studio API Keys](https://google.com)** and sign in with your Google account.
+2. Click the **Create API key** button in the top-right corner.
+3. Select an existing project (or create a new one if prompted), then click **Create API key in existing project**.
+4. Click **Copy** to copy your generated key (typically starts with `AQ.` or `AIza`).
 
-> **⚠️ Penting:** Jaga kerahasiaan API Key milikmu dan jangan pernah mempublikasikannya di repositori publik agar kuota gratismu tetap aman.
-
----
-
-## 🚀 Cara Menggunakan (Live Demo)
-
-1. Buka halaman **[Live Demo](https://github.io)**.
-2. **Mode Instan (Tanpa API Key):** Klik ikon menu di pojok kiri atas untuk mencoba 10 pertanyaan cepat seputar pembuat chatbot.
-3. **Mode AI Penuh:**
-   * Tempelkan (*paste*) **Gemini API Key** yang sudah kamu salin langsung ke kolom chat dan tekan **Send / Enter**.
-   * API Key akan otomatis disensor di layar dan tersimpan aman di browser-mu.
-   * Mulai mengobrol tentang topik apa saja!
-   * Ketik `reset key` kapan saja jika ingin menghapus atau mengganti API Key dari browser.
+> **⚠️ Important:** Keep your API key private and never commit it to public repositories to protect your free usage quota.
 
 ---
 
-## 💻 Cara Menjalankan di Lokal
+## 🚀 How to Use (Live Demo)
 
-1. **Clone repositori ini:**
+1. Open the **[Live Demo](https://github.io)**.
+2. **Instant Mode (No API Key Required):** Click the menu icon in the top-left corner to try 10 built-in quick questions about the creator.
+3. **Full AI Mode:**
+   * Paste your copied **Gemini API Key** directly into the chat box and press **Send / Enter**.
+   * Your API key will automatically be masked on screen and saved locally in your browser.
+   * Start chatting about anything!
+   * Type `reset key` at any time to remove or replace your saved API key.
+
+---
+
+## 💻 Running Locally
+
+1. **Clone this repository:**
    ```bash
    git clone https://github.com
    cd chat-bot
