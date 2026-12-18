@@ -4,67 +4,113 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wira AI — Gemini-Style Interactive Studio</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="stylesheet" href="style.css" />  
+<link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
   <link href="https://jsdelivr.net" rel="stylesheet" />
+
 </head>
 <body>
   <div class="app-container">
     <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-    <!-- Sidebar -->
+    <!-- Sidebar Modern Interaktif -->
     <section class="sidebar">
       <div class="sidebar-header">
         <button id="newChatBtn" type="button" class="new-chat-btn">
-          <i class="ri-add-line"></i>
-          <span>Percakapan baru</span>
+          <i class="ri-edit-box-line"></i>
+          <span>Chat baru</span>
         </button>
         <button type="button" class="close" title="Tutup Sidebar">
           <i class="ri-sidebar-fold-line"></i>
         </button>
       </div>
 
-      <div class="sidebar-section-title">Prompt Cepat</div>
-      <div class="suggestions-list">
-        <button id="suggestion1" type="button" class="suggestion-item">
-          <i class="ri-sparkling-line"></i> Siapa kamu & cara kerjamu?
+      <!-- Tab Navigasi Sidebar (Riwayat vs Eksplorasi) -->
+      <div class="sidebar-tabs">
+        <button type="button" id="tabHistoryBtn" class="sidebar-tab active">
+          <i class="ri-history-line"></i> Riwayat
         </button>
-        <button id="suggestion2" type="button" class="suggestion-item">
-          <i class="ri-user-star-line"></i> Kenalan dengan Wira
-        </button>
-        <button id="suggestion3" type="button" class="suggestion-item">
-          <i class="ri-stack-line"></i> Skill & pendidikan Wira
-        </button>
-        <button id="suggestion4" type="button" class="suggestion-item">
-          <i class="ri-table-line"></i> Tabel perbandingan HTML, CSS, JS
-        </button>
-        <button id="suggestion5" type="button" class="suggestion-item">
-          <i class="ri-layout-masonry-line"></i> Buat website kalkulator modern
-        </button>
-        <button id="suggestion6" type="button" class="suggestion-item">
-          <i class="ri-image-ai-line"></i> Gambar Danau Toba futuristik
-        </button>
-        <button id="suggestion7" type="button" class="suggestion-item">
-          <i class="ri-code-s-slash-line"></i> Jelaskan konsep BYOK di web ini
-        </button>
-        <button id="suggestion8" type="button" class="suggestion-item">
-          <i class="ri-links-line"></i> Cara menghubungi Wira
+        <button type="button" id="tabPromptsBtn" class="sidebar-tab">
+          <i class="ri-compass-3-line"></i> Eksplorasi
         </button>
       </div>
 
+      <!-- Panel 1: Riwayat Percakapan Tersimpan -->
+      <div id="sidebarHistoryPanel" class="sidebar-panel active">
+        <div class="sidebar-section-header">
+          <span>Terbaru</span>
+          <button type="button" id="clearAllHistoryBtn" class="mini-clear-btn" title="Hapus semua riwayat">
+            Hapus semua
+          </button>
+        </div>
+        <div id="savedChatsList" class="saved-chats-list"></div>
+      </div>
+
+      <!-- Panel 2: Prompt Ide & Demo -->
+      <div id="sidebarPromptsPanel" class="sidebar-panel">
+        <div class="sidebar-section-header">
+          <span>Coba Kemampuan AI</span>
+        </div>
+        <div class="suggestions-list">
+          <button id="suggestion1" type="button" class="suggestion-item">
+            <span class="sug-icon blue"><i class="ri-sparkling-line"></i></span>
+            <span>Siapa kamu & cara kerjamu?</span>
+          </button>
+          <button id="suggestion2" type="button" class="suggestion-item">
+            <span class="sug-icon green"><i class="ri-user-star-line"></i></span>
+            <span>Kenalan dengan Wira</span>
+          </button>
+          <button id="suggestion3" type="button" class="suggestion-item">
+            <span class="sug-icon purple"><i class="ri-stack-line"></i></span>
+            <span>Skill & pendidikan Wira</span>
+          </button>
+          <button id="suggestion4" type="button" class="suggestion-item">
+            <span class="sug-icon amber"><i class="ri-table-line"></i></span>
+            <span>Tabel perbandingan HTML, CSS, JS</span>
+          </button>
+          <button id="suggestion5" type="button" class="suggestion-item">
+            <span class="sug-icon cyan"><i class="ri-layout-masonry-line"></i></span>
+            <span>Buat website kalkulator modern</span>
+          </button>
+          <button id="suggestion6" type="button" class="suggestion-item">
+            <span class="sug-icon pink"><i class="ri-image-ai-line"></i></span>
+            <span>Gambar Danau Toba futuristik</span>
+          </button>
+          <button id="suggestion7" type="button" class="suggestion-item">
+            <span class="sug-icon blue"><i class="ri-shield-keyhole-line"></i></span>
+            <span>Jelaskan konsep BYOK di web ini</span>
+          </button>
+          <button id="suggestion8" type="button" class="suggestion-item">
+            <span class="sug-icon green"><i class="ri-links-line"></i></span>
+            <span>Cara menghubungi Wira</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Memori Pengguna & Footer -->
       <div class="sidebar-footer">
+        <div id="sidebarMemoryBox" class="sidebar-memory-card">
+          <div class="memory-card-top">
+            <span><i class="ri-brain-line"></i> Memori Profil</span>
+            <button type="button" id="sidebarClearMemBtn" title="Reset memori">Reset</button>
+          </div>
+          <p id="sidebarMemoryText">Belum ada profil tersimpan. Perkenalkan dirimu di chat!</p>
+        </div>
+
         <button id="openKeyModalBtn" type="button" class="key-manage-btn">
-          <i class="ri-key-2-line"></i> Kelola API Key
+          <i class="ri-key-2-line"></i>
+          <span id="sidebarKeyLabel">Atur API Key (BYOK)</span>
         </button>
-        <div class="creator-card">
+
+        <a href="https://github.com" target="_blank" rel="noopener" class="creator-card">
           <div class="creator-avatar"><i class="ri-sparkling-2-fill"></i></div>
           <div class="creator-info">
             <span class="creator-name">Wira Kusuma Phandawa</span>
-            <span class="creator-role">Medan • Frontend & Ekonomi</span>
+            <span class="creator-role">@Wira-Kusuma • GitHub ↗</span>
           </div>
-        </div>
+        </a>
       </div>
     </section>
 

@@ -30,6 +30,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const closeBtn = document.querySelector(".close");
   const sidebarSection = document.querySelector(".sidebar");
   const sidebarOverlay = document.querySelector("#sidebarOverlay");
+  const tabHistoryBtn = document.querySelector("#tabHistoryBtn");
+  const tabPromptsBtn = document.querySelector("#tabPromptsBtn");
+  const sidebarHistoryPanel = document.querySelector("#sidebarHistoryPanel");
+  const sidebarPromptsPanel = document.querySelector("#sidebarPromptsPanel");
+  const savedChatsList = document.querySelector("#savedChatsList");
+  const clearAllHistoryBtn = document.querySelector("#clearAllHistoryBtn");
+  const sidebarMemoryText = document.querySelector("#sidebarMemoryText");
+  const sidebarClearMemBtn = document.querySelector("#sidebarClearMemBtn");
+  const sidebarKeyLabel = document.querySelector("#sidebarKeyLabel");
 
   // 1. KONFIGURASI BYOK & MEMORI PENGGUNA
   let API_KEY = localStorage.getItem("ai_api_key") || "";
@@ -41,6 +50,15 @@ document.addEventListener("DOMContentLoaded", function () {
   } catch (e) {
     userMemories = new Array();
   }
+
+  let savedSessions = new Array();
+  try {
+    const rawSessions = JSON.parse(localStorage.getItem("wira_ai_sessions"));
+    if (Array.isArray(rawSessions)) savedSessions = rawSessions;
+  } catch (e) {
+    savedSessions = new Array();
+  }
+  let currentSessionId = null;
 
   // 2. HITUNG UMUR OTOMATIS (25 Desember 2008)
   function getWiraAge() {
@@ -94,6 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
       userMemories.push(cleanFact);
       if (userMemories.length > 15) userMemories = userMemories.slice(-15);
       localStorage.setItem("wira_ai_user_memory", JSON.stringify(userMemories));
+      updateSidebarMemoryUI();
     }
   }
 
@@ -105,9 +124,149 @@ document.addEventListener("DOMContentLoaded", function () {
     return "Teman";
   }
 
-  // 4. MEMORI PERCAKAPAN SESI
+  // 4. SIDEBAR TABS, RIWAYAT SESI, & MEMORI UI
+  function switchSidebarTab(tabName) {
+    if (tabName === "history") {
+      tabHistoryBtn.classList.add("active");
+      tabPromptsBtn.classList.remove("active");
+      sidebarHistoryPanel.classList.add("active");
+      sidebarPromptsPanel.classList.remove("active");
+    } else {
+      tabPromptsBtn.classList.add("active");
+      tabHistoryBtn.classList.remove("active");
+      sidebarPromptsPanel.classList.add("active");
+      sidebarHistoryPanel.classList.remove("active");
+    }
+  }
+
+  tabHistoryBtn.addEventListener("click", function () {
+    switchSidebarTab("history");
+  });
+  tabPromptsBtn.addEventListener("click", function () {
+    switchSidebarTab("prompts");
+  });
+
+  function updateSidebarMemoryUI() {
+    if (userMemories.length > 0) {
+      sidebarMemoryText.textContent = userMemories.at(-1);
+    } else {
+      sidebarMemoryText.textContent = "Belum ada profil tersimpan. Perkenalkan dirimu di chat!";
+    }
+    if (sidebarKeyLabel) {
+      sidebarKeyLabel.textContent = API_KEY ? "Key: " + AI_PROVIDER.toUpperCase() + " (Ganti)" : "Atur API Key (BYOK)";
+    }
+  }
+
+  sidebarClearMemBtn.addEventListener("click", function () {
+    userMemories = new Array();
+    localStorage.removeItem("wira_ai_user_memory");
+    updateSidebarMemoryUI();
+    showWelcomeScreen();
+  });
+
   let chatHistory = new Array();
   const MAX_HISTORY = 10;
+
+  function syncCurrentSession() {
+    if (chatHistory.length === 0) return;
+    if (!currentSessionId) {
+      currentSessionId = "chat_" + Date.now();
+    }
+    const firstUserMsg = chatHistory.find(function (m) {
+      return m.role === "user";
+    });
+    const title = firstUserMsg ? firstUserMsg.text.slice(0, 36) : "Percakapan Baru";
+
+    const existingIdx = savedSessions.findIndex(function (s) {
+      return s.id === currentSessionId;
+    });
+    const sessionData = {
+      id: currentSessionId,
+      title: title,
+      messages: chatHistory.slice()
+    };
+
+    if (existingIdx !== -1) {
+      savedSessions.splice(existingIdx, 1, sessionData);
+    } else {
+      savedSessions.unshift(sessionData);
+      if (savedSessions.length > 15) savedSessions = savedSessions.slice(0, 15);
+    }
+    localStorage.setItem("wira_ai_sessions", JSON.stringify(savedSessions));
+    renderSavedChats();
+  }
+
+  function renderSavedChats() {
+    if (savedSessions.length === 0) {
+      savedChatsList.innerHTML = '<div class="empty-history-msg">Belum ada riwayat chat.<br>Mulai obrolan atau klik tab <b>Eksplorasi</b>!</div>';
+      return;
+    }
+
+    savedChatsList.innerHTML = "";
+    savedSessions.forEach(function (session) {
+      const item = document.createElement("div");
+      item.className = "saved-chat-item" + (session.id === currentSessionId ? " active" : "");
+
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "saved-chat-title";
+      titleDiv.innerHTML = '<i class="ri-chat-3-line"></i><span>' + escapeHtml(session.title) + "</span>";
+      titleDiv.addEventListener("click", function () {
+        loadSavedSession(session.id);
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "delete-chat-btn";
+      delBtn.title = "Hapus chat ini";
+      delBtn.innerHTML = '<i class="ri-delete-bin-6-line"></i>';
+      delBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        savedSessions = savedSessions.filter(function (s) {
+          return s.id !== session.id;
+        });
+        localStorage.setItem("wira_ai_sessions", JSON.stringify(savedSessions));
+        if (currentSessionId === session.id) {
+          currentSessionId = null;
+          chatHistory = new Array();
+          showWelcomeScreen();
+        }
+        renderSavedChats();
+      });
+
+      item.appendChild(titleDiv);
+      item.appendChild(delBtn);
+      savedChatsList.appendChild(item);
+    });
+  }
+
+  function loadSavedSession(sessionId) {
+    const found = savedSessions.find(function (s) {
+      return s.id === sessionId;
+    });
+    if (!found) return;
+    currentSessionId = found.id;
+    chatHistory = found.messages.slice();
+    convers.innerHTML = "";
+    chatHistory.forEach(function (msg) {
+      if (msg.role === "user") {
+        sending(msg.text, false);
+      } else {
+        botReply(msg.text, false);
+      }
+    });
+    renderSavedChats();
+    sidebarSection.classList.remove("active");
+    sidebarOverlay.classList.remove("active");
+  }
+
+  clearAllHistoryBtn.addEventListener("click", function () {
+    savedSessions = new Array();
+    currentSessionId = null;
+    chatHistory = new Array();
+    localStorage.removeItem("wira_ai_sessions");
+    renderSavedChats();
+    showWelcomeScreen();
+  });
 
   function addToHistory(role, text) {
     chatHistory.push({ role: role, text: text });
@@ -115,6 +274,7 @@ document.addEventListener("DOMContentLoaded", function () {
     while (chatHistory.length > 0 && chatHistory.at(0).role !== "user") {
       chatHistory.shift();
     }
+    syncCurrentSession();
   }
 
   function updateKeyStatus() {
@@ -132,6 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
       keyStatus.className = "key-status offline";
       modelTag.textContent = "Multi-AI BYOK";
     }
+    updateSidebarMemoryUI();
   }
 
   // Canvas Panel Controls
@@ -709,6 +870,7 @@ document.addEventListener("DOMContentLoaded", function () {
       sending(rawText, false);
       userMemories = new Array();
       localStorage.removeItem("wira_ai_user_memory");
+      updateSidebarMemoryUI();
       botReply("🧠 Semua memori profilmu sudah dihapus dari browser ini!", false);
       return;
     }
@@ -796,7 +958,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // --- NEW CHAT & SIDEBAR ---
   newChatBtn.addEventListener("click", function () {
+    currentSessionId = null;
     chatHistory = new Array();
+    renderSavedChats();
     showWelcomeScreen();
     sidebarSection.classList.remove("active");
     sidebarOverlay.classList.remove("active");
@@ -863,5 +1027,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Inisialisasi
   updateKeyStatus();
+  renderSavedChats();
   showWelcomeScreen();
 });
