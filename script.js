@@ -13,7 +13,7 @@ let AI_PROVIDER = localStorage.getItem("ai_provider") || ""; // "gemini", "groq"
 // 2. FUNGSI HITUNG UMUR OTOMATIS (Tanggal Lahir: 25 Desember 2008)
 function getWiraAge() {
   const today = new Date();
-  const birthDate = new Date(2008, 11, 25);
+  const birthDate = new Date(2008, 11, 25); // 11 = Desember
   let age = today.getFullYear() - birthDate.getFullYear();
   const monthDiff = today.getMonth() - birthDate.getMonth();
 
@@ -25,7 +25,7 @@ function getWiraAge() {
 
 const currentAge = getWiraAge();
 
-// 3. KEPRIBADIAN & PENGETAHUAN BOT
+// 3. KEPRIBADIAN & PENGETAHUAN BOT (SYSTEM INSTRUCTION)
 const SYSTEM_PROMPT = `
 Kamu adalah chatbot asisten virtual yang ramah, santai, dan sedikit humoris buatan Wira Kusuma Phandawa.
 
@@ -70,7 +70,7 @@ function updateKeyStatus() {
     if (modelTag) {
       const modelNames = {
         gemini: "Gemini 3.5 Flash-Lite",
-        groq: "Llama 3.3 70B (Groq)",
+        groq: "GPT OSS 120B (Groq)",
         openai: "GPT-4o Mini (OpenAI)"
       };
       modelTag.textContent = modelNames[AI_PROVIDER] || AI_PROVIDER;
@@ -82,7 +82,7 @@ function updateKeyStatus() {
   }
 }
 
-// Format Markdown sederhana
+// Format Markdown sederhana (**bold** dan `code`)
 function formatText(text) {
   return text
     .replace(/&/g, "&amp;")
@@ -165,14 +165,14 @@ async function askAI(userMessage) {
       aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
     }
 
-    // --- JALUR 2 & 3: GROQ ATAU OPENAI (Format Chat Completions Standar) ---
+    // --- JALUR 2 & 3: GROQ ATAU OPENAI ---
     else if (AI_PROVIDER === "groq" || AI_PROVIDER === "openai") {
       const ENDPOINTS = {
         groq: "https://api.groq" + ".com/openai/v1/chat/completions",
         openai: "https://api.openai" + ".com/v1/chat/completions"
       };
       const MODELS = {
-        groq: "llama-3.3-70b-versatile",
+        groq: "openai/gpt-oss-120b",
         openai: "gpt-4o-mini"
       };
 
@@ -210,7 +210,11 @@ async function askAI(userMessage) {
     typingElement.remove();
     console.error("AI Error:", error);
 
-    if (error.message.toLowerCase().includes("api key") || error.message.toLowerCase().includes("invalid") || error.message.toLowerCase().includes("unauthorized")) {
+    if (
+      error.message.toLowerCase().includes("api key") ||
+      error.message.toLowerCase().includes("invalid") ||
+      error.message.toLowerCase().includes("unauthorized")
+    ) {
       resetApiKey(false);
       botReply(`API Key tidak valid atau ditolak server (${error.message}). Silakan kirim **API Key** yang benar ke chat ini.`);
     } else {
