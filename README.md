@@ -63,4 +63,4 @@ An interactive, Gemini-inspired personal AI web application built with pure **HT
 
 Built by **Wira Kusuma Phandawa** — an Economics student at **STIE Eka Prasetya Medan** and Frontend Web Developer passionate about building modern, interactive web applications with HTML, CSS, JavaScript, and React.
 
-- **GitHub:** [@Wira-Kusuma](https://github.com)
+- **GitHub:** [@Wira-Kusuma](https://github.com/Wira-Kusuma)
