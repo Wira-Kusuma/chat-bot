@@ -4,12 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wira AI — Gemini-Style Interactive Studio</title>
-  <link rel="stylesheet" href="style.css" />  
-<link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <link href="https://jsdelivr.net" rel="stylesheet" />
-
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-container">
@@ -19,31 +14,31 @@
     <section class="sidebar">
       <div class="sidebar-header">
         <button id="newChatBtn" type="button" class="new-chat-btn">
-          <i class="ri-edit-box-line"></i>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
           <span>Chat baru</span>
         </button>
         <button type="button" class="close" title="Tutup Sidebar">
-          <i class="ri-sidebar-fold-line"></i>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Tab Navigasi Sidebar (Riwayat vs Eksplorasi) -->
+      <!-- Tab Navigasi Sidebar -->
       <div class="sidebar-tabs">
         <button type="button" id="tabHistoryBtn" class="sidebar-tab active">
-          <i class="ri-history-line"></i> Riwayat
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Riwayat
         </button>
         <button type="button" id="tabPromptsBtn" class="sidebar-tab">
-          <i class="ri-compass-3-line"></i> Eksplorasi
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          Eksplorasi
         </button>
       </div>
 
-      <!-- Panel 1: Riwayat Percakapan Tersimpan -->
+      <!-- Panel 1: Riwayat Percakapan -->
       <div id="sidebarHistoryPanel" class="sidebar-panel active">
         <div class="sidebar-section-header">
           <span>Terbaru</span>
-          <button type="button" id="clearAllHistoryBtn" class="mini-clear-btn" title="Hapus semua riwayat">
-            Hapus semua
-          </button>
+          <button type="button" id="clearAllHistoryBtn" class="mini-clear-btn">Hapus semua</button>
         </div>
         <div id="savedChatsList" class="saved-chats-list"></div>
       </div>
@@ -55,35 +50,35 @@
         </div>
         <div class="suggestions-list">
           <button id="suggestion1" type="button" class="suggestion-item">
-            <span class="sug-icon blue"><i class="ri-sparkling-line"></i></span>
+            <span class="sug-icon blue">✦</span>
             <span>Siapa kamu & cara kerjamu?</span>
           </button>
           <button id="suggestion2" type="button" class="suggestion-item">
-            <span class="sug-icon green"><i class="ri-user-star-line"></i></span>
+            <span class="sug-icon green">👤</span>
             <span>Kenalan dengan Wira</span>
           </button>
           <button id="suggestion3" type="button" class="suggestion-item">
-            <span class="sug-icon purple"><i class="ri-stack-line"></i></span>
+            <span class="sug-icon purple">⚡</span>
             <span>Skill & pendidikan Wira</span>
           </button>
           <button id="suggestion4" type="button" class="suggestion-item">
-            <span class="sug-icon amber"><i class="ri-table-line"></i></span>
+            <span class="sug-icon amber">📊</span>
             <span>Tabel perbandingan HTML, CSS, JS</span>
           </button>
           <button id="suggestion5" type="button" class="suggestion-item">
-            <span class="sug-icon cyan"><i class="ri-layout-masonry-line"></i></span>
+            <span class="sug-icon cyan">🌐</span>
             <span>Buat website kalkulator modern</span>
           </button>
           <button id="suggestion6" type="button" class="suggestion-item">
-            <span class="sug-icon pink"><i class="ri-image-ai-line"></i></span>
+            <span class="sug-icon pink">🎨</span>
             <span>Gambar Danau Toba futuristik</span>
           </button>
           <button id="suggestion7" type="button" class="suggestion-item">
-            <span class="sug-icon blue"><i class="ri-shield-keyhole-line"></i></span>
+            <span class="sug-icon blue">🔒</span>
             <span>Jelaskan konsep BYOK di web ini</span>
           </button>
           <button id="suggestion8" type="button" class="suggestion-item">
-            <span class="sug-icon green"><i class="ri-links-line"></i></span>
+            <span class="sug-icon green">🔗</span>
             <span>Cara menghubungi Wira</span>
           </button>
         </div>
@@ -93,19 +88,19 @@
       <div class="sidebar-footer">
         <div id="sidebarMemoryBox" class="sidebar-memory-card">
           <div class="memory-card-top">
-            <span><i class="ri-brain-line"></i> Memori Profil</span>
-            <button type="button" id="sidebarClearMemBtn" title="Reset memori">Reset</button>
+            <span>🧠 Memori Profil</span>
+            <button type="button" id="sidebarClearMemBtn">Reset</button>
           </div>
           <p id="sidebarMemoryText">Belum ada profil tersimpan. Perkenalkan dirimu di chat!</p>
         </div>
 
         <button id="openKeyModalBtn" type="button" class="key-manage-btn">
-          <i class="ri-key-2-line"></i>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
           <span id="sidebarKeyLabel">Atur API Key (BYOK)</span>
         </button>
 
         <a href="https://github.com" target="_blank" rel="noopener" class="creator-card">
-          <div class="creator-avatar"><i class="ri-sparkling-2-fill"></i></div>
+          <div class="creator-avatar">✦</div>
           <div class="creator-info">
             <span class="creator-name">Wira Kusuma Phandawa</span>
             <span class="creator-role">@Wira-Kusuma • GitHub ↗</span>
@@ -120,10 +115,10 @@
         <header class="chat-header">
           <div class="header-left">
             <button type="button" class="burger" title="Buka Menu">
-              <i class="ri-menu-2-line"></i>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
             </button>
             <div class="brand-badge">
-              <span class="gemini-sparkle"><i class="ri-sparkling-2-fill"></i></span>
+              <span class="gemini-sparkle">✦</span>
               <span class="model-title">Wira AI</span>
               <span class="model-tag">Multi-AI BYOK</span>
             </div>
@@ -140,7 +135,7 @@
         <div class="convers" id="chatBox"></div>
 
         <button id="scrollBottomBtn" type="button" class="scroll-bottom-btn" title="Ke bawah">
-          <i class="ri-arrow-down-line"></i>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
         </button>
 
         <div class="input-wrapper">
@@ -152,7 +147,7 @@
             ></textarea>
             <div class="input-actions-right">
               <button id="send" type="button" title="Kirim">
-                <i class="ri-send-plane-2-fill"></i>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
               </button>
             </div>
           </div>
@@ -166,19 +161,12 @@
       <aside id="canvasPanel" class="canvas-panel">
         <div class="canvas-header">
           <div class="canvas-title">
-            <i class="ri-window-line"></i>
-            <span>Wira Canvas — Live Preview</span>
+            <span>🌐 Wira Canvas — Live Preview</span>
           </div>
           <div class="canvas-controls">
-            <button id="canvasDownloadBtn" type="button" class="code-btn download-btn" title="Download HTML">
-              <i class="ri-download-2-line"></i> Download
-            </button>
-            <button id="canvasNewTabBtn" type="button" class="code-btn" title="Buka di Tab Baru">
-              <i class="ri-external-link-line"></i> Tab Baru
-            </button>
-            <button id="closeCanvasBtn" type="button" class="canvas-close-btn" title="Tutup Canvas">
-              <i class="ri-close-line"></i>
-            </button>
+            <button id="canvasDownloadBtn" type="button" class="code-btn download-btn">⬇ Download</button>
+            <button id="canvasNewTabBtn" type="button" class="code-btn">↗ Tab Baru</button>
+            <button id="closeCanvasBtn" type="button" class="canvas-close-btn">✕</button>
           </div>
         </div>
         <iframe id="canvasIframe" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
@@ -190,8 +178,8 @@
   <div id="keyModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h3><i class="ri-shield-keyhole-line"></i> Konfigurasi BYOK API Key</h3>
-        <button id="closeModalBtn" type="button" class="modal-close"><i class="ri-close-line"></i></button>
+        <h3>🔑 Konfigurasi BYOK API Key</h3>
+        <button id="closeModalBtn" type="button" class="modal-close">✕</button>
       </div>
       <p class="modal-desc">
         Tempelkan API Key milikmu sendiri. Kunci hanya disimpan di <code>localStorage</code> browser ini.
@@ -199,13 +187,13 @@
 
       <div class="provider-pills">
         <a href="https://google.com" target="_blank" rel="noopener" class="provider-pill">
-          <span>Google Gemini</span> <i class="ri-external-link-line"></i>
+          Google Gemini ↗
         </a>
         <a href="https://groq.com" target="_blank" rel="noopener" class="provider-pill">
-          <span>Groq (Gratis)</span> <i class="ri-external-link-line"></i>
+          Groq (Gratis) ↗
         </a>
         <a href="https://openai.com" target="_blank" rel="noopener" class="provider-pill">
-          <span>OpenAI</span> <i class="ri-external-link-line"></i>
+          OpenAI ↗
         </a>
       </div>
 
@@ -215,18 +203,12 @@
           id="modalKeyInput"
           placeholder="Tempel API Key (AQ..., AIza..., gsk_..., atau sk-...)"
         />
-        <button id="toggleKeyVisBtn" type="button" title="Lihat/Sembunyikan">
-          <i class="ri-eye-line"></i>
-        </button>
+        <button id="toggleKeyVisBtn" type="button" title="Lihat/Sembunyikan">👁</button>
       </div>
 
       <div class="modal-actions">
-        <button id="modalDeleteKeyBtn" type="button" class="btn-danger">
-          <i class="ri-delete-bin-line"></i> Hapus Kunci
-        </button>
-        <button id="modalSaveKeyBtn" type="button" class="btn-primary">
-          <i class="ri-check-line"></i> Simpan & Aktifkan
-        </button>
+        <button id="modalDeleteKeyBtn" type="button" class="btn-danger">Hapus Kunci</button>
+        <button id="modalSaveKeyBtn" type="button" class="btn-primary">Simpan & Aktifkan</button>
       </div>
     </div>
   </div>

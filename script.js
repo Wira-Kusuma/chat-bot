@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const titleDiv = document.createElement("div");
       titleDiv.className = "saved-chat-title";
-      titleDiv.innerHTML = '<i class="ri-chat-3-line"></i><span>' + escapeHtml(session.title) + "</span>";
+      titleDiv.innerHTML = '<span style="color:#8ab4f8;">💬</span><span>' + escapeHtml(session.title) + "</span>";
       titleDiv.addEventListener("click", function () {
         loadSavedSession(session.id);
       });
@@ -218,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
       delBtn.type = "button";
       delBtn.className = "delete-chat-btn";
       delBtn.title = "Hapus chat ini";
-      delBtn.innerHTML = '<i class="ri-delete-bin-6-line"></i>';
+      delBtn.textContent = "✕";
       delBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         savedSessions = savedSessions.filter(function (s) {
@@ -502,7 +502,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const avatarDiv = document.createElement("div");
     avatarDiv.className = "bot-avatar";
-    avatarDiv.innerHTML = '<i class="ri-sparkling-2-fill"></i>';
+    avatarDiv.innerHTML = '<span style="color:#ffffff;font-size:17px;line-height:1;">✦</span>';
 
     const bodyDiv = document.createElement("div");
     bodyDiv.className = "bot-body";
@@ -537,12 +537,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "code-btn";
-        copyBtn.innerHTML = '<i class="ri-file-copy-line"></i> Copy';
+        copyBtn.textContent = "📋 Copy";
         copyBtn.addEventListener("click", function () {
           navigator.clipboard.writeText(codeText);
-          copyBtn.innerHTML = '<i class="ri-check-line"></i> Copied';
+          copyBtn.textContent = "✓ Copied";
           setTimeout(function () {
-            copyBtn.innerHTML = '<i class="ri-file-copy-line"></i> Copy';
+            copyBtn.textContent = "📋 Copy";
           }, 2000);
         });
         actions.appendChild(copyBtn);
@@ -564,7 +564,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const canvasBtn = document.createElement("button");
           canvasBtn.type = "button";
           canvasBtn.className = "code-btn preview-btn";
-          canvasBtn.innerHTML = '<i class="ri-window-line"></i> Buka Canvas';
+          canvasBtn.textContent = "🌐 Buka Canvas";
           canvasBtn.addEventListener("click", function () {
             openCanvas(codeText);
           });
@@ -573,7 +573,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const downloadBtn = document.createElement("button");
           downloadBtn.type = "button";
           downloadBtn.className = "code-btn download-btn";
-          downloadBtn.innerHTML = '<i class="ri-download-2-line"></i> Download';
+          downloadBtn.textContent = "⬇ Download";
           downloadBtn.addEventListener("click", function () {
             const blob = new Blob([codeText], { type: "text/html" });
             const url = URL.createObjectURL(blob);
@@ -606,12 +606,12 @@ document.addEventListener("DOMContentLoaded", function () {
       const copyReplyBtn = document.createElement("button");
       copyReplyBtn.type = "button";
       copyReplyBtn.className = "msg-action-btn";
-      copyReplyBtn.innerHTML = '<i class="ri-clipboard-line"></i> Salin';
+      copyReplyBtn.textContent = "📋 Salin";
       copyReplyBtn.addEventListener("click", function () {
         navigator.clipboard.writeText(cleanedText);
-        copyReplyBtn.innerHTML = '<i class="ri-check-line"></i> Tersalin';
+        copyReplyBtn.textContent = "✓ Tersalin";
         setTimeout(function () {
-          copyReplyBtn.innerHTML = '<i class="ri-clipboard-line"></i> Salin';
+          copyReplyBtn.textContent = "📋 Salin";
         }, 2000);
       });
       footerActions.appendChild(copyReplyBtn);
@@ -620,7 +620,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const memBadge = document.createElement("span");
         memBadge.className = "msg-action-btn";
         memBadge.style.color = "#81c995";
-        memBadge.innerHTML = '<i class="ri-brain-line"></i> Memori diperbarui';
+        memBadge.textContent = "🧠 Memori diperbarui";
         footerActions.appendChild(memBadge);
       }
 
@@ -675,7 +675,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const userName = getUserDisplayName();
     const memTag =
       userMemories.length > 0
-        ? '<div style="margin-bottom:18px;font-size:12.5px;color:#81c995;"><i class="ri-brain-line"></i> Memori aktif (' + userMemories.length + ' fakta tersimpan)</div>'
+        ? '<div style="margin-bottom:18px;font-size:12.5px;color:#81c995;">🧠 Memori aktif (' + userMemories.length + ' fakta tersimpan)</div>'
         : "";
 
     convers.innerHTML =
@@ -686,19 +686,19 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="hero-cards">' +
           '<div class="hero-card" data-prompt="Buatkan website kalkulator modern dalam 1 file HTML">' +
             '<div class="hero-card-desc">Buatkan website kalkulator modern dengan Live Canvas</div>' +
-            '<div class="hero-card-icon" style="color:#8ab4f8"><i class="ri-window-line"></i></div>' +
+            '<div class="hero-card-icon" style="color:#8ab4f8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>' +
           '</div>' +
           '<div class="hero-card" data-prompt="Buatkan gambar pemandangan Danau Toba futuristik saat matahari terbenam">' +
             '<div class="hero-card-desc">Buat ilustrasi gambar pemandangan Danau Toba futuristik</div>' +
-            '<div class="hero-card-icon" style="color:#c58af9"><i class="ri-image-ai-line"></i></div>' +
+            '<div class="hero-card-icon" style="color:#c58af9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>' +
           '</div>' +
           '<div class="hero-card" data-prompt="Buatkan tabel perbandingan HTML, CSS, dan JavaScript untuk pemula">' +
             '<div class="hero-card-desc">Susun tabel perbandingan HTML, CSS, dan JavaScript</div>' +
-            '<div class="hero-card-icon" style="color:#fdd663"><i class="ri-table-line"></i></div>' +
+            '<div class="hero-card-icon" style="color:#fdd663"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>' +
           '</div>' +
           '<div class="hero-card" data-prompt="Kenalan dengan Wira">' +
             '<div class="hero-card-desc">Kenali profil Wira, kuliah Ekonomi di Medan & skill Frontend</div>' +
-            '<div class="hero-card-icon" style="color:#81c995"><i class="ri-user-smile-line"></i></div>' +
+            '<div class="hero-card-icon" style="color:#81c995"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -725,7 +725,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const typingElement = document.createElement("div");
     typingElement.className = "bot typing";
     typingElement.innerHTML =
-      '<div class="bot-avatar"><i class="ri-sparkling-2-fill"></i></div>' +
+      '<div class="bot-avatar"><span style="color:#ffffff;font-size:17px;line-height:1;">✦</span></div>' +
       '<div class="bot-body"><span style="color:var(--text-secondary);font-size:14px;">Sedang berpikir...</span></div>';
     convers.appendChild(typingElement);
     convers.scrollTop = convers.scrollHeight;
@@ -937,7 +937,7 @@ document.addEventListener("DOMContentLoaded", function () {
   toggleKeyVisBtn.addEventListener("click", function () {
     const isPass = modalKeyInput.type === "password";
     modalKeyInput.type = isPass ? "text" : "password";
-    toggleKeyVisBtn.innerHTML = isPass ? '<i class="ri-eye-off-line"></i>' : '<i class="ri-eye-line"></i>';
+    toggleKeyVisBtn.textContent = isPass ? "🙈" : "👁";
   });
 
   modalSaveKeyBtn.addEventListener("click", function () {
