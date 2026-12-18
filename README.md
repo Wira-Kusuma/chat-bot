@@ -1,59 +1,66 @@
-# 🤖 Personal AI Chatbot — Wira Kusuma Phandawa
+# ✦ Wira AI — Gemini-Style Interactive Multi-AI Studio
 
-An interactive, lightweight, and responsive web-based virtual assistant. Built with **HTML, CSS, and Vanilla JavaScript**, and powered by the **Google Gemini API** (`gemini-3.5-flash-lite`) using a **BYOK (*Bring Your Own Key*)** architecture so it can be safely hosted statically on **GitHub Pages**.
-
-🔗 **Live Demo:** [wira-kusuma.github.io/chat-bot](https://github.io)
+An interactive, Gemini-inspired personal AI web application built with pure **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)**. Designed for static hosting (such as **GitHub Pages**), it features a secure **BYOK (Bring Your Own Key)** architecture, a live split-screen HTML previewer (**Wira Canvas**), persistent browser-based user memory, AI image generation, and multi-provider AI support.
 
 ---
 
 ## ✨ Key Features
 
-* **Real AI Integration (Google Gemini):** Capable of answering general questions, assisting with coding, solving math problems, and having casual real-time conversations.
-* **Secure BYOK (*Bring Your Own Key*) Architecture:** No API keys are stored inside the repository's source code. Visitors simply paste their own Gemini API key directly into the chat input.
-* **Local Storage & Auto-Masking:** Visitor API keys are stored locally in their browser (`localStorage`), visually masked inside the chat bubble (`AQ.Ab8••••••`), and can be cleared anytime by typing `reset key`.
-* **Custom Persona & Context:** Configured with a *System Instruction* so the assistant knows its creator's background, skills, and projects.
-* **Context-Aware Conversation Memory:** Retains the last 10 messages using an automatic history limiter (`MAX_HISTORY = 10`) to keep conversations coherent while saving token usage.
-* **10 Quick Suggestions:** An interactive suggestion menu that works instantly even before entering an API key.
+### 🎨 Modern Gemini-Style Interface
+- **Animated Gradient Avatars & Greeting:** Smoothly shifting multi-color gradient avatars and personalized hero greeting cards with embedded zero-dependency SVG icons.
+- **Streaming Typewriter Effect:** AI responses appear progressively word-by-word for a natural, conversational feel.
+- **Smart Follow-Up Chips:** Interactive follow-up suggestion pills automatically generated beneath AI responses.
+- **Interactive Dual-Tab Sidebar:** Switch seamlessly between **Saved Chat History** (stored locally in `localStorage`) and **Exploration Prompts**, complete with a live **Profile Memory** status card.
+
+### 🛠️ Rich Visual & Productivity Tools
+- **Wira Canvas (Split-Screen Live Website Preview):** When asked to build a webpage, calculator, or mini-app, the AI generates a single-file HTML/CSS/JS solution and automatically opens it in a sandboxed side-by-side preview panel—complete with **Download `.html`** and **Open in New Tab** buttons.
+- **AI Image Generation:** Automatically transforms `[IMAGE: ...]` prompts into rendered visual cards with full-size download links.
+- **Custom Zero-Dependency Markdown Parser:** Safely renders bold/italic text, headings, lists, structured comparison tables, and syntax-styled code blocks with one-click copy buttons—without relying on external CDN scripts.
+
+### 🧠 Persistent User Memory & Dynamic Context
+- **Automatic Profile Memory:** When users introduce themselves (name, city, university/profession, or hobbies), the assistant extracts and saves those facts to `localStorage` so it remembers the user across sessions and page reloads.
+- **Built-in Memory Commands:** Type `cek memori` (`show memory`) to inspect saved profile facts, or `reset memory` (`hapus memori`) to clear them anytime.
+- **Real-Time Creator Age Calculation:** Dynamically computes the creator's current age from birth date metadata.
+
+### 🔐 Secure Multi-AI BYOK (Bring Your Own Key)
+- **Zero Hardcoded Secrets:** Safe to deploy publicly on GitHub Pages—no API keys are stored in the source code.
+- **Automatic Provider Detection:** Paste an API key directly into the chat input or use the interactive **BYOK Configuration Modal** to automatically detect and connect:
+  - **Google Gemini** (`AQ...` or `AIza...` → `gemini-3.5-flash-lite`)
+  - **Groq** (`gsk_...` → `openai/gpt-oss-120b`)
+  - **OpenAI** (`sk-...` → `gpt-4o-mini`)
+- **Key Masking & Reset:** Keys are masked in chat bubbles (`AIzaSy••••••••••••`) and can be cleared anytime via the modal or by typing `reset key`.
 
 ---
 
-## 🛠️ Tech Stack
+## 🗂️ Project Structure
 
-* **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
-* **AI Engine:** Google Gemini API (`gemini-3.5-flash-lite`)
-* **Storage & Security:** Browser `localStorage` + BYOK Pattern
-* **Hosting:** GitHub Pages
-
----
-
-## 🔑 How to Get a Free Gemini API Key
-
-Before using the full AI mode, you will need a free API key from Google AI Studio (no credit card required):
-
-1. Go to **[Google AI Studio API Keys](https://google.com)** and sign in with your Google account.
-2. Click the **Create API key** button in the top-right corner.
-3. Select an existing project (or create a new one if prompted), then click **Create API key in existing project**.
-4. Click **Copy** to copy your generated key (typically starts with `AQ.` or `AIza`).
-
-> **⚠️ Important:** Keep your API key private and never commit it to public repositories to protect your free usage quota.
+- `index.html` — Main app layout, dual-tab sidebar, Wira Canvas panel, and BYOK modal
+- `style.css` — Gemini dark theme, gradient animations, split-view layout, and responsive rules
+- `script.js` — Multi-AI API router, custom Markdown parser, Canvas sandbox, and `localStorage` memory
+- `README.md` — Project documentation
 
 ---
 
-## 🚀 How to Use (Live Demo)
+## 🚀 Getting Started
 
-1. Open the **[Live Demo](https://github.io)**.
-2. **Instant Mode (No API Key Required):** Click the menu icon in the top-left corner to try 10 built-in quick questions about the creator.
-3. **Full AI Mode:**
-   * Paste your copied **Gemini API Key** directly into the chat box and press **Send / Enter**.
-   * Your API key will automatically be masked on screen and saved locally in your browser.
-   * Start chatting about anything!
-   * Type `reset key` at any time to remove or replace your saved API key.
+1. **Clone or Download the Repository** from `https://github.com`
+2. **Run Locally or Deploy:** Open `index.html` directly in any modern browser, or deploy the repository statically using **GitHub Pages**.
+3. **Connect Your API Key:** Click the **Set API Key** badge in the top-right corner (or **Atur API Key (BYOK)** in the sidebar), paste your **Google Gemini**, **Groq**, or **OpenAI** API key, and click **Simpan & Aktifkan**.
 
 ---
 
-## 💻 Running Locally
+## 💬 Built-in Chat Commands
 
-1. **Clone this repository:**
-   ```bash
-   git clone https://github.com
-   cd chat-bot
+| Command | Action |
+| :--- | :--- |
+| `cek memori` / `show memory` | Displays all user profile facts currently saved in `localStorage`. |
+| `reset memory` / `hapus memori` | Deletes all saved user profile memories from the browser. |
+| `reset key` | Removes the active API key and provider configuration from `localStorage`. |
+
+---
+
+## 👨‍💻 About the Creator
+
+Built by **Wira Kusuma Phandawa** — an Economics student at **STIE Eka Prasetya Medan** and Frontend Web Developer passionate about building modern, interactive web applications with HTML, CSS, JavaScript, and React.
+
+- **GitHub:** [@Wira-Kusuma](https://github.com)
